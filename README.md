@@ -8,6 +8,12 @@
 
 ---
 
+## Overview
+
+Three standalone console utilities for common file processing tasks that come up repeatedly in .NET backend workflows — encoding files for API transport, bulk-searching source code, and generating PDFs from HTML. Each project is self-contained and requires no external service.
+
+---
+
 ## Projects
 
 | Project | Description | Key Technology |
@@ -106,6 +112,22 @@ GerarPDF.exe "C:\path\to\input.html" "C:\path\to\output"
 6. Closes the browser
 
 ---
+
+## Getting Started
+
+**Prerequisites:** .NET Framework 4.6.1 and Visual Studio 2019+
+
+```bash
+# Clone and open in Visual Studio
+git clone https://github.com/LucasRios/DotNet-Utilities.git
+
+# Or build from the command line (requires .NET SDK)
+cd GerarPDF\GerarPDF
+dotnet restore
+dotnet build
+```
+
+For `GerarPDF`, run `NuGet Restore` in Visual Studio to download `PuppeteerSharp` before building.
 
 ## Requirements
 

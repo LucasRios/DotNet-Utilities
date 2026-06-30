@@ -1,46 +1,117 @@
-# DotNet Utilities
+# DotNet-Utilities
 
-> .NET utility projects for everyday backend challenges — PDF generation, file processing, Base64 encoding, text search, and document manipulation.
+> A collection of small, focused .NET utility tools for common file and document processing tasks.
 
-![.NET](https://img.shields.io/badge/.NET-6%2F8-purple)
-![Language](https://img.shields.io/badge/Language-C%23-blue)
-![Type](https://img.shields.io/badge/Type-Utilities-grey)
-
----
-
-## Overview
-
-A set of focused, reusable .NET utilities extracted from real production needs. Each project solves one problem cleanly and can be adapted or referenced directly in larger solutions.
+![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.6.1-512BD4?style=flat-square)
+![Language](https://img.shields.io/badge/Language-C%23-239120?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 ---
 
 ## Projects
 
-| Project | Description |
+| Project | Description | Key Technology |
+|---|---|---|
+| [Arquivobase64](#arquivobase64) | Converts any file to a Base64 data URI string | `System.IO`, `Convert.ToBase64String` |
+| [BuscaPalavrasEmArquivos](#buscapalavrasemarquivos) | Keyword search across a directory tree, exports results to CSV | `HashSet`, `Directory.GetFiles`, LINQ |
+| [GerarPDF](#gerarpdf) | Converts HTML content to PDF using a headless Chromium browser | `PuppeteerSharp`, async/await |
+
+---
+
+## Arquivobase64
+
+**Purpose:** Reads a file from disk and outputs a Base64-encoded data URI string — useful for embedding files directly in HTML, JSON payloads, or API requests.
+
+**How to use:**
+
+1. Open `Program.cs` and set `filePath` to the path of the file you want to encode
+2. Run the project
+3. The output is written to `arquivo_base64.txt` in the current directory
+
+**Supported MIME types:**
+
+| Extension | MIME Type |
 |---|---|
-| [GerarPDF](https://github.com/LucasRios/GerarPDF) | PDF generation in C# — creates structured documents programmatically |
-| [Arquivobase64](https://github.com/LucasRios/Arquivobase64) | Encode and decode files to/from Base64 — useful for API payloads and file transfers |
-| [BuscaPalavrasEmArquivos](https://github.com/LucasRios/BuscaPalavrasEmArquivos) | Keyword search across files — scans directories and finds text occurrences in bulk |
-| [GestaoMax](https://github.com/LucasRios/GestaoMax) | Helper functions and shared utilities for the GestaoMax platform |
+| `.txt` | `text/plain` |
+| `.jpg` | `image/jpeg` |
+| `.png` | `image/png` |
+| `.pdf` | `application/pdf` |
+| `.html` | `text/html` |
+| `.csv` | `text/csv` |
+| Other | `application/octet-stream` |
+
+**Output format:**
+```
+data:{mime-type};base64,{base64-encoded-content}
+```
 
 ---
 
-## Patterns Covered
+## BuscaPalavrasEmArquivos
 
-- **PDF generation** — programmatic document creation without external services
-- **File encoding** — Base64 conversion for API integration and storage
-- **File system automation** — bulk search and processing across directories
-- **Shared utilities** — reusable helpers for cross-cutting concerns
+**Purpose:** Searches a folder (and all subfolders) for occurrences of keywords defined in a `.txt` file. Outputs a CSV with each keyword/file pair, and flags keywords that were not found anywhere.
+
+**How to use:**
+
+1. Open `Program.cs` and set the two configuration variables at the top of `Main()`:
+   - `pastaDestino` — root folder to search recursively
+   - `caminhoPalavras` — path to a `.txt` file with one keyword per line
+2. Run the project
+3. Results are saved to `resultado_resultado_bd_padrao.csv` inside `pastaDestino`
+
+**CSV output format:**
+```
+keyword;C:\path\to\file.cs
+keyword;C:\path\to\another.cs
+keyword;nenhum arquivo encontrado
+```
+
+**Features:**
+- Case-insensitive matching
+- Deduplicates keywords automatically (uses `HashSet`)
+- Skips blank lines in the keywords file
+- Handles unreadable files gracefully (logs error and continues)
+- Reports keywords not found in any file
 
 ---
 
-## Tech Stack
+## GerarPDF
 
-- **.NET 6 / .NET 8** — runtime
-- **C#** — language
-- Standard library + minimal third-party dependencies per project
+**Purpose:** Converts HTML content to a PDF file using PuppeteerSharp (headless Chromium). Accepts the HTML file path and the output PDF path as command-line arguments.
+
+**Prerequisites:**
+
+Install NuGet packages:
+```
+PuppeteerSharp 6.2.0
+```
+
+Chromium must be present in the `GerarPDF\` subdirectory of the working directory. To download it, uncomment the `DownloadAsync` line in `Program.cs`.
+
+**How to use:**
+
+Run from the command line:
+```bash
+GerarPDF.exe "C:\path\to\input.html" "C:\path\to\output"
+# PDF will be saved as: C:\path\to\output.pdf
+```
+
+**How it works:**
+
+1. Reads the HTML file content into a string
+2. Launches Chromium in headless mode
+3. Opens a new browser page and sets the HTML as its content
+4. Waits 10 seconds for the page to fully render (includes fonts, images, etc.)
+5. Exports the page as a PDF to the specified output path
+6. Closes the browser
 
 ---
+
+## Requirements
+
+- .NET Framework 4.6.1
+- Visual Studio 2019+ (or any compatible IDE)
+- NuGet restore for `GerarPDF` project (`PuppeteerSharp` and dependencies)
 
 ## License
 

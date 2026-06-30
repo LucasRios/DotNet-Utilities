@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copy this file to App.config and fill in your values.
+  App.config is listed in .gitignore and must never be committed.
+
+  Required environment variables (set before running):
+    SQL_SERVER      — IP address or hostname of your SQL Server
+    SQL_PASSWORD    — SQL Server sa password
+    PPT_BASE_PATH   — Base folder for PowerPoint template and output files
+    PPT_CHART_URL   — URL of the chart image generation service
+
+  Example (Windows):
+    set SQL_SERVER=192.168.1.100
+    set SQL_PASSWORD=your_password
+    set PPT_BASE_PATH=C:\PowerPoint\
+    set PPT_CHART_URL=https://your-chart-service.example.com/chart
+-->
+<configuration>
+  <configSections>
+    <section name="entityFramework"
+             type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+             requirePermission="false"/>
+  </configSections>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/>
+  </startup>
+  <connectionStrings>
+    <!--
+      Replace YOUR_SERVER_IP and YOUR_DB_NAME below.
+      The password is injected at runtime from the SQL_PASSWORD env var.
+    -->
+    <add name="dbClienteFinalEntities"
+         connectionString="metadata=res://*/dbClienteFinal.csdl|res://*/dbClienteFinal.ssdl|res://*/dbClienteFinal.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=YOUR_SERVER_IP;initial catalog=YOUR_DB_NAME;user id=sa;password=YOUR_PASSWORD;MultipleActiveResultSets=True;App=EntityFramework&quot;"
+         providerName="System.Data.EntityClient"/>
+  </connectionStrings>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework"/>
+    <providers>
+      <provider invariantName="System.Data.SqlClient"
+                type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer"/>
+    </providers>
+  </entityFramework>
+</configuration>

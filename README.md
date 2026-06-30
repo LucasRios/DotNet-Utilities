@@ -21,6 +21,11 @@ Three standalone console utilities for common file processing tasks that come up
 | [Arquivobase64](#arquivobase64) | Converts any file to a Base64 data URI string | `System.IO`, `Convert.ToBase64String` |
 | [BuscaPalavrasEmArquivos](#buscapalavrasemarquivos) | Keyword search across a directory tree, exports results to CSV | `HashSet`, `Directory.GetFiles`, LINQ |
 | [GerarPDF](#gerarpdf) | Converts HTML content to PDF using a headless Chromium browser | `PuppeteerSharp`, async/await |
+| [RijndaelEncryption](RijndaelEncryption/) | AES-256 token generator — encrypts strings compatible with SQL Server CLR functions | `RijndaelManaged`, Entity Framework 6 |
+| [NFe-XMLImporter](NFe-XMLImporter/) | Brazilian NF-e (electronic invoice) XML importer with authorization validation and deduplication | LINQ to XML, Entity Framework 6 |
+| [SystemResourceMonitor](SystemResourceMonitor/) | Windows resource monitor — collects CPU, RAM, disk usage via WMI and upserts to SQL Server | WMI, PerformanceCounter, Entity Framework 6 |
+| [PowerPoint](PowerPoint/) | Server-side PowerPoint report generator — fills slide placeholders from SQL queries and embeds chart images | Office Interop, Entity Framework 6 |
+| [TelegramBot](TelegramBot/) | Database-driven Telegram bot — command flows stored in SQL Server, updated without redeployment | Telegram.Bot, Entity Framework 6 |
 
 ---
 

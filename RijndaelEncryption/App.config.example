@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copy this file to App.config and fill in your values.
+  App.config is listed in .gitignore and must never be committed.
+
+  Required environment variables (set before running):
+    SQL_PASSWORD       — SQL Server sa password
+    RIJNDAEL_CRYPTO_KEY — (optional) Base64-encoded 32-byte AES key
+    RIJNDAEL_IV        — (optional) comma-separated 16 hex bytes for the IV
+-->
+<configuration>
+  <configSections>
+    <section name="entityFramework"
+             type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+             requirePermission="false"/>
+  </configSections>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/>
+  </startup>
+  <connectionStrings>
+    <!--
+      Connection string for the INTEGRADORES hub database.
+      Replace YOUR_SERVER_IP, YOUR_DB_NAME with real values.
+      The password is read at runtime from the SQL_PASSWORD env var — do NOT put it here.
+    -->
+    <add name="dbIntegradoresEntities"
+         connectionString="metadata=res://*/dbIntegradores.csdl|res://*/dbIntegradores.ssdl|res://*/dbIntegradores.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=YOUR_SERVER_IP;initial catalog=YOUR_DB_NAME;persist security info=True;user id=sa;password=YOUR_PASSWORD_HERE;multipleactiveresultsets=True;application name=EntityFramework&quot;"
+         providerName="System.Data.EntityClient"/>
+  </connectionStrings>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework"/>
+    <providers>
+      <provider invariantName="System.Data.SqlClient"
+                type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer"/>
+    </providers>
+  </entityFramework>
+</configuration>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copy this file to App.config and fill in your values.
+  App.config is listed in .gitignore and must never be committed.
+
+  The SQL Server password is NOT stored here — set it via:
+    set SQL_PASSWORD=your_sql_server_password   (Windows)
+    export SQL_PASSWORD=your_sql_server_password (Linux/macOS)
+
+  Connection strings here are only used if the app needs a default EF context.
+  For this project, connection parameters are passed as command-line arguments.
+-->
+<configuration>
+  <configSections>
+    <section name="entityFramework"
+             type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+             requirePermission="false"/>
+  </configSections>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6.1"/>
+  </startup>
+  <entityFramework>
+    <defaultConnectionFactory type="System.Data.Entity.Infrastructure.SqlConnectionFactory, EntityFramework"/>
+    <providers>
+      <provider invariantName="System.Data.SqlClient"
+                type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer"/>
+    </providers>
+  </entityFramework>
+</configuration>
